@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Natal Untukmu 🎄</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sacramento&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe6e9, #d6e6ff);
+            color: #333;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-family: 'Sacramento', cursive;
+            font-size: 64px;
+            margin-top: 60px;
+            color: #b71c1c;
+        }
+
+        .nav-buttons {
+            margin-top: 20px;
+        }
+
+        .nav-buttons button {
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 10px;
+            border: none;
+            background: #ad1457;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .nav-buttons button:hover {
+            background: #d81b60;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            margin: 40px auto;
+            border-radius: 20px;
+            width: 85%;
+            max-width: 700px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s, transform 0.6s;
+            display: none;
+        }
+
+        .card.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            font-weight: 600;
+            color: #ad1457;
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            font-size: 18px;
+            color: #ffffff;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh); }
+            100% { transform: translateY(110vh); }
+        }
+
+        footer {
+            margin-top: 50px;
+            font-size: 14px;
+            opacity: 0.6;
+            padding-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Untuk Rut Philia Sijabat 🎄✨</h1>
+
+<!-- Navigasi -->
+<div class="nav-buttons">
+    <button onclick="showLayer(1)">Ucapan Natal</button>
+    <button onclick="showLayer(2)">Terima Kasih</button>
+    <button onclick="showLayer(3)">Pesan Panjang</button>
+</div>
+
+<!-- LAYER 1 -->
+<div id="layer1" class="card active">
+    <p>Selamat Natal, Rut Philia Sijabat 🎄✨</p>
+
+    <p>Semoga damai, sukacita, dan terang kasih Tuhan memenuhi harimu.  
+    Kiranya semua yang kamu impikan, semua yang kamu perjuangkan,  
+    bisa semakin dekat dan nyata di tahun yang baru.</p>
+
+    <p><strong>Merry Christmas & GBU!</strong></p>
+</div>
+
+<!-- LAYER 2 -->
+<div id="layer2" class="card">
+    <p>Aku cuma mau bilang…</p>
+
+    <p class="highlight">Terima kasih untuk semua hal baik yang pernah kamu ucapkan.</p>
+
+    <p>Terima kasih untuk:  
+    <br>• kata-kata yang pernah membuatku kuat,  
+    <br>• perhatian kecil yang sebenarnya berarti,  
+    <br>• dan semua kalimat positifmu yang tidak pernah aku lupa.</p>
+
+    <p>Kamu lebih berdampak daripada yang kamu kira.</p>
+</div>
+
+<!-- LAYER 3 -->
+<div id="layer3" class="card">
+    <p>Di hari Natal ini, aku berharap kamu dikelilingi oleh sukacita yang hangat dan ketenangan yang lembut.  
+    Semoga setiap langkah yang kamu ambil dikuatkan oleh kasih Tuhan yang tidak pernah berubah.</p>
+
+    <p>Semoga tahun yang akan datang menjadi tahun yang membawa berkat baru, pertumbuhan baru,  
+    dan kebahagiaan yang bahkan lebih besar dari sebelumnya.  
+    <br><strong>Merry Christmas, Rut. Tuhan memberkati selalu. ✨</strong></p>
+</div>
+
+<script>
+// Navigasi antar layer
+function showLayer(num) {
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+    document.getElementById("layer" + num).classList.add('active');
+}
+
+// Efek salju
+for (let i = 0; i < 40; i++) {
+    let snow = document.createElement("div");
+    snow.className = "snowflake";
+    snow.innerHTML = "❄";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.animationDuration = 4 + Math.random() * 6 + "s";
+    snow.style.fontSize = (16 + Math.random() * 12) + "px";
+    document.body.appendChild(snow);
+}
+</script>
+
+<footer>
+    ✨ Website ucapan Natal — 2025 ✨
+</footer>
+
+</body>
+</html>
